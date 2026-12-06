@@ -647,6 +647,18 @@
           <div id="tutor-composer-dock" class="w-full">
             <form id="tutor-form" class="relative rounded-[22px] border border-border bg-surface px-3 py-2.5 shadow-sm transition-all duration-150 focus-within:border-accent focus-within:shadow-md">
               <!-- Pending Attachments Strip -->
+              <div id="tutor-upload-progress" class="hidden mb-2 rounded-inner border border-border bg-recessed px-3 py-2 text-xs space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="tutor-upload-label" class="truncate text-ink">Extracting study material...</span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span id="tutor-upload-pct" class="font-mono text-[10px] text-accent">0%</span>
+                    <button id="btn-tutor-upload-cancel" type="button" class="rounded border border-border bg-surface px-2 py-0.5 text-[10px] font-medium text-danger hover:border-danger">Cancel</button>
+                  </div>
+                </div>
+                <div class="h-1.5 w-full overflow-hidden rounded-full bg-surface">
+                  <div id="tutor-upload-fill" class="h-full bg-accent transition-all duration-150" style="width: 0%"></div>
+                </div>
+              </div>
               <div id="tutor-image-previews" class="hidden mb-2 flex-wrap gap-2 px-1"></div>
 
               <!-- Auto-Expanding Multiline Input (Enter = New Line, Ctrl/Cmd+Enter = Send) -->
@@ -661,15 +673,31 @@
                       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                     </button>
 
-                    <!-- Attachment Popup Menu (fits 360px mobile cleanly) -->
-                    <div id="tutor-plus-menu" role="menu" class="hidden absolute bottom-11 left-0 z-40 w-56 max-w-[calc(100vw-2.5rem)] rounded-outer border border-border bg-surface p-1.5 shadow-lg tutor-fade-in">
+                    <!-- Universal Study Material Attachment Menu -->
+                    <div id="tutor-plus-menu" role="menu" class="hidden absolute bottom-11 left-0 z-40 w-60 max-w-[calc(100vw-2.5rem)] rounded-outer border border-border bg-surface p-1.5 shadow-lg tutor-fade-in">
+                      <button id="menu-upload-pdf" type="button" role="menuitem" class="flex w-full items-center gap-2.5 rounded-inner px-3 py-2 text-left text-xs font-medium text-ink transition-colors hover:bg-recessed">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        <span>Upload PDF (.pdf)</span>
+                      </button>
+                      <button id="menu-upload-pptx" type="button" role="menuitem" class="flex w-full items-center gap-2.5 rounded-inner px-3 py-2 text-left text-xs font-medium text-ink transition-colors hover:bg-recessed">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        <span>Upload PowerPoint (.pptx)</span>
+                      </button>
+                      <button id="menu-upload-docx" type="button" role="menuitem" class="flex w-full items-center gap-2.5 rounded-inner px-3 py-2 text-left text-xs font-medium text-ink transition-colors hover:bg-recessed">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <span>Upload Word (.docx)</span>
+                      </button>
+                      <button id="menu-upload-xlsx" type="button" role="menuitem" class="flex w-full items-center gap-2.5 rounded-inner px-3 py-2 text-left text-xs font-medium text-ink transition-colors hover:bg-recessed">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+                        <span>Upload Spreadsheet (.xlsx)</span>
+                      </button>
                       <button id="menu-upload-image" type="button" role="menuitem" class="flex w-full items-center gap-2.5 rounded-inner px-3 py-2 text-left text-xs font-medium text-ink transition-colors hover:bg-recessed">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                         <span>Upload image</span>
                       </button>
                       <button id="menu-upload-file" type="button" role="menuitem" class="flex w-full items-center gap-2.5 rounded-inner px-3 py-2 text-left text-xs font-medium text-ink transition-colors hover:bg-recessed">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                        <span>Upload file (.txt, .md, code)</span>
+                        <span>Upload study notes (.txt, .md)</span>
                       </button>
                       <button id="menu-take-photo" type="button" role="menuitem" class="flex w-full items-center gap-2.5 rounded-inner px-3 py-2 text-left text-xs font-medium text-ink transition-colors hover:bg-recessed">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -677,7 +705,7 @@
                       </button>
                       <button id="menu-add-material" type="button" role="menuitem" class="flex w-full items-center gap-2.5 rounded-inner px-3 py-2 text-left text-xs font-medium text-ink transition-colors hover:bg-recessed">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-                        <span>Add study material</span>
+                        <span>Add from Documents</span>
                       </button>
                     </div>
                   </div>
@@ -685,7 +713,7 @@
                   <!-- Hidden File/Camera Inputs -->
                   <input id="tutor-image-input" type="file" accept="image/jpeg,image/jpg,image/png,image/webp" multiple class="hidden" />
                   <input id="tutor-camera-input" type="file" accept="image/*" capture="environment" class="hidden" />
-                  <input id="tutor-file-input" type="file" accept=".txt,.md,.csv,.json,.js,.py,.html,.css" class="hidden" />
+                  <input id="tutor-file-input" type="file" accept=".pdf,.docx,.pptx,.xlsx,.txt,.md,.csv,.png,.jpg,.jpeg,.webp" multiple class="hidden" />
 
                   <!-- Custom Accessible Subject Dropdown -->
                   <div class="relative shrink-0" data-dd-root="subject">
@@ -2082,6 +2110,7 @@
   <script src="./assets/js/visual-engine-m1.js"></script>
   <script src="./assets/js/visual-engine-m2.js"></script>
   <script src="./assets/js/visual-engine-renderer.js"></script>
+  <script src="./assets/js/tutor-file-extractor.js"></script>
   <script>
     (function () {
       const ALL_SUBJECTS = ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Computer Science', 'English'];
@@ -2714,20 +2743,25 @@
         const attachedFiles = actionMode === 'default' && !isRegenerate ? [...state.pendingFiles] : [];
         if (!trimmed && attached.length === 0 && attachedFiles.length === 0) return;
 
-        const fileContext = attachedFiles.length
-          ? '\n\n[Attached study material]\n' + attachedFiles.map((f) => '--- ' + f.name + ' ---\n' + f.content.slice(0, 3000)).join('\n\n')
-          : '';
-        const msgText = trimmed || (attached.length ? 'Examine the uploaded image and solve step by step.' : 'Explain and summarize the attached study material.');
+        const msgText = trimmed || (attached.length ? 'Examine the uploaded image and solve step by step.' : 'Summarize and explain the key points of the attached study material with source references.');
 
         let convo = state.conversations.find((c) => c.id === state.activeConvoId);
         if (!convo) {
-          convo = { id: 'c-' + Date.now(), title: msgText.slice(0, 56), subject: state.selectedSubject, updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), messages: [] };
+          convo = { id: 'c-' + Date.now(), title: msgText.slice(0, 56), subject: state.selectedSubject, updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), attachedDocs: [], messages: [] };
           state.conversations.unshift(convo);
           state.activeConvoId = convo.id;
           emitEvent('session.completed', 'Started tutor session in ' + state.selectedSubject);
         }
+        if (!Array.isArray(convo.attachedDocs)) convo.attachedDocs = [];
+
+        for (const f of attachedFiles) {
+          if (f.docId && !convo.attachedDocs.some((d) => d.docId === f.docId)) {
+            convo.attachedDocs.push({ docId: f.docId, name: f.name, kind: f.kind || 'DOC', unitLabel: f.unitLabel || 'page', unitCount: f.unitCount || 1, contentHash: f.contentHash || '' });
+          }
+        }
+
         if (!isRegenerate) {
-          convo.messages.push({ id: 'm-' + Date.now(), role: 'user', content: msgText, rawContext: msgText + fileContext, images: attached, files: attachedFiles.map((f) => ({ name: f.name, kind: f.kind })) });
+          convo.messages.push({ id: 'm-' + Date.now(), role: 'user', content: msgText, images: attached, files: attachedFiles.map((f) => ({ name: f.name, kind: f.kind, docId: f.docId || null })) });
         }
         if (actionMode === 'default' && !isRegenerate) {
           document.getElementById('tutor-input').value = '';
@@ -2736,6 +2770,16 @@
         }
 
         const route = getRoutingInfo(attached.length > 0);
+        let retrieval = { chunks: [], totalChars: 0, docNames: [] };
+        if (convo.attachedDocs.length && window.StudyArenaTutorFiles && window.StudyArenaVisualM1 && window.StudyArenaVisualM1.docStore) {
+          const loadedDocs = (await Promise.all(convo.attachedDocs.map((d) => window.StudyArenaVisualM1.docStore.getDocument(d.docId)))).filter(Boolean);
+          retrieval = window.StudyArenaTutorFiles.retrieveRelevantChunks(loadedDocs, msgText, { model: route.model });
+        }
+        const groundedContext = window.StudyArenaTutorFiles ? window.StudyArenaTutorFiles.formatGroundedPromptContext(retrieval) : '';
+        const inlineFallbackCtx = (!groundedContext && attachedFiles.length)
+          ? '\n\n[Attached study material]\n' + attachedFiles.filter((f) => f.content).map((f) => '--- ' + f.name + ' ---\n' + f.content.slice(0, 3000)).join('\n\n')
+          : '';
+
         state.tutorGenerating = true;
         state.tutorAbortController = new AbortController();
         renderAll();
@@ -2744,20 +2788,31 @@
         let aborted = false;
         if (route.source === 'live-byok' && route.rawKey) {
           if (!navigator.onLine) {
-            reply = '**You appear to be offline.** Reconnect to the internet to query `' + escapeHtml(route.provider) + '`, or ask one of the built-in offline study topics (e.g., *Dipole Moment*, *Newton\'s Laws*, *Quadratic Formula*).';
+            reply = retrieval.chunks.length && window.StudyArenaTutorFiles
+              ? window.StudyArenaTutorFiles.buildOfflineGroundedReply(msgText, retrieval)
+              : '**You appear to be offline.** Reconnect to the internet to query `' + escapeHtml(route.provider) + '`, or ask one of the built-in offline study topics.';
           } else {
             try {
-              const sysPrompt = `You are StudyArena AI Tutor teaching a ${state.profile.level} (${state.profile.board}) student in ${state.selectedStyle} mode. Subject: ${state.selectedSubject}. Format answers cleanly using Markdown headings, bullet/numbered lists, tables where helpful, and LaTeX ($...$ or $$...$$) for formulas. End with one concise check question. Action: ${actionMode}.`;
-              const turns = convo.messages.slice(-8).map((t) => ({ role: t.role, content: t.rawContext || t.content, images: t.images }));
+              const sysPrompt = `You are StudyArena AI Tutor teaching a ${state.profile.level} (${state.profile.board}) student in ${state.selectedStyle} mode. Subject: ${state.selectedSubject}. Format answers cleanly using Markdown headings, bullet/numbered lists, tables where helpful, and LaTeX ($...$ or $$...$$) for formulas. When grounded study material excerpts are provided, cite exact filename and Page/Slide/Section/Sheet references, and explicitly say if a detail is not present in the uploaded material. End with one concise check question. Action: ${actionMode}.`;
+              const recent = convo.messages.slice(-8);
+              const turns = recent.map((t, idx) => ({
+                role: t.role,
+                content: idx === recent.length - 1 ? (t.content + groundedContext + inlineFallbackCtx) : t.content,
+                images: t.images,
+              }));
               reply = await callLiveAI(route, sysPrompt, turns, state.tutorAbortController.signal);
             } catch (err) {
               if (err && err.name === 'AbortError') {
                 aborted = true;
+              } else if (retrieval.chunks.length && window.StudyArenaTutorFiles) {
+                reply = '**Live AI unavailable** (`' + escapeHtml(err.message) + '`). Showing grounded excerpts from your uploaded material:\n\n' + window.StudyArenaTutorFiles.buildOfflineGroundedReply(msgText, retrieval);
               } else {
                 reply = '**Live AI request failed** (`' + escapeHtml(err.message) + '`). Verify your API key in **Profile & Settings** or try another model.';
               }
             }
           }
+        } else if (retrieval.chunks.length && window.StudyArenaTutorFiles) {
+          reply = window.StudyArenaTutorFiles.buildOfflineGroundedReply(msgText, retrieval);
         } else {
           const lower = (msgText + ' ' + convo.messages.map((m) => m.content).join(' ')).toLowerCase();
           reply = getOfflineTutorReply(lower, actionMode);
@@ -2844,15 +2899,19 @@
 
         // Pending images & files preview strip
         const prevWrap = document.getElementById('tutor-image-previews');
-        if (state.pendingImages.length === 0 && state.pendingFiles.length === 0) {
+        const activeConvo = state.conversations.find((c) => c.id === state.activeConvoId);
+        const convoDocs = (activeConvo && Array.isArray(activeConvo.attachedDocs)) ? activeConvo.attachedDocs : [];
+        if (state.pendingImages.length === 0 && state.pendingFiles.length === 0 && convoDocs.length === 0) {
           prevWrap.classList.add('hidden'); prevWrap.classList.remove('flex'); prevWrap.innerHTML = '';
         } else {
           prevWrap.classList.remove('hidden'); prevWrap.classList.add('flex');
           const imgsHtml = state.pendingImages.map((img, idx) => `<div class="relative rounded-inner border border-border bg-recessed p-1"><img src="${img.dataUrl}" alt="${escapeHtml(img.name)}" class="h-14 w-14 rounded object-cover" /><button type="button" data-rm-img="${idx}" aria-label="Remove image" class="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-danger text-[10px] text-white">×</button></div>`).join('');
-          const filesHtml = state.pendingFiles.map((f, idx) => `<div class="inline-flex items-center gap-2 rounded-inner border border-border bg-recessed px-2.5 py-1.5 text-xs text-ink"><span class="font-mono text-[10px] text-sage">${escapeHtml(f.kind || 'file')}</span><span class="max-w-[140px] truncate">${escapeHtml(f.name)}</span><button type="button" data-rm-file="${idx}" aria-label="Remove file" class="text-danger hover:opacity-80">×</button></div>`).join('');
-          prevWrap.innerHTML = imgsHtml + filesHtml;
+          const filesHtml = state.pendingFiles.map((f, idx) => `<div class="inline-flex items-center gap-1.5 rounded-inner border border-border bg-recessed px-2.5 py-1 text-xs text-ink"><span class="font-mono text-[10px] text-accent">${escapeHtml(f.kind || 'FILE')}</span><span class="max-w-[140px] truncate">${escapeHtml(f.name)}</span>${f.unitCount ? `<span class="font-mono text-[10px] text-muted">${f.unitCount} ${escapeHtml(f.unitLabel || 'p')}</span>` : ''}<button type="button" data-rm-file="${idx}" aria-label="Remove file" class="text-danger hover:opacity-80">×</button></div>`).join('');
+          const docsHtml = convoDocs.map((d, idx) => `<div class="inline-flex items-center gap-1.5 rounded-inner border border-accent/40 bg-recessed px-2.5 py-1 text-xs text-ink"><span class="font-mono text-[10px] text-sage">${escapeHtml(d.kind || 'DOC')}</span><span class="max-w-[140px] truncate">${escapeHtml(d.name)}</span><span class="font-mono text-[10px] text-muted">${d.unitCount || 1} ${escapeHtml(d.unitLabel || 'p')}</span><button type="button" data-rm-cdoc="${idx}" aria-label="Detach document" class="text-danger hover:opacity-80">×</button></div>`).join('');
+          prevWrap.innerHTML = imgsHtml + filesHtml + docsHtml;
           prevWrap.querySelectorAll('[data-rm-img]').forEach((b) => b.addEventListener('click', () => { state.pendingImages.splice(Number(b.dataset.rmImg), 1); renderTutor(); }));
           prevWrap.querySelectorAll('[data-rm-file]').forEach((b) => b.addEventListener('click', () => { state.pendingFiles.splice(Number(b.dataset.rmFile), 1); renderTutor(); }));
+          prevWrap.querySelectorAll('[data-rm-cdoc]').forEach((b) => b.addEventListener('click', () => { if (activeConvo && activeConvo.attachedDocs) { activeConvo.attachedDocs.splice(Number(b.dataset.rmCdoc), 1); saveLocalState(); renderTutor(); } }));
         }
 
         // History drawer
@@ -3532,7 +3591,16 @@
         if (!plusMenu.contains(e.target) && e.target !== plusBtn) closePlusMenu();
       });
       document.getElementById('menu-upload-image').addEventListener('click', () => { closePlusMenu(); document.getElementById('tutor-image-input').click(); });
-      document.getElementById('menu-upload-file').addEventListener('click', () => { closePlusMenu(); document.getElementById('tutor-file-input').click(); });
+      const openTutorFilePicker = (acceptStr) => {
+        closePlusMenu();
+        const inp = document.getElementById('tutor-file-input');
+        if (inp) { inp.accept = acceptStr; inp.click(); }
+      };
+      document.getElementById('menu-upload-pdf').addEventListener('click', () => openTutorFilePicker('.pdf'));
+      document.getElementById('menu-upload-pptx').addEventListener('click', () => openTutorFilePicker('.pptx'));
+      document.getElementById('menu-upload-docx').addEventListener('click', () => openTutorFilePicker('.docx'));
+      document.getElementById('menu-upload-xlsx').addEventListener('click', () => openTutorFilePicker('.xlsx'));
+      document.getElementById('menu-upload-file').addEventListener('click', () => openTutorFilePicker('.txt,.md,.csv,.pdf,.docx,.pptx,.xlsx'));
       document.getElementById('menu-take-photo').addEventListener('click', () => {
         closePlusMenu();
         showToast('Opening camera (allow browser camera permission if prompted)');
@@ -3566,16 +3634,128 @@
       });
       document.getElementById('btn-close-material-picker').addEventListener('click', () => document.getElementById('tutor-material-picker').classList.add('hidden'));
 
-      document.getElementById('tutor-file-input').addEventListener('change', async (e) => {
-        const f = e.target.files?.[0];
-        e.target.value = '';
-        if (!f) return;
-        if (f.size > 2 * 1024 * 1024) { showToast('Text file exceeds 2 MB limit'); return; }
-        const text = await f.text();
-        state.pendingFiles.push({ name: f.name, kind: 'File', content: text });
-        showToast('Attached ' + f.name);
-        renderTutor();
+      let activeTutorUploadAbort = null;
+
+      function setTutorUploadProgress(visible, info) {
+        const wrap = document.getElementById('tutor-upload-progress');
+        const lbl = document.getElementById('tutor-upload-label');
+        const pct = document.getElementById('tutor-upload-pct');
+        const fill = document.getElementById('tutor-upload-fill');
+        if (!wrap) return;
+        if (!visible) { wrap.classList.add('hidden'); return; }
+        wrap.classList.remove('hidden');
+        const p = Math.max(0, Math.min(100, Number((info && info.percent) || 0)));
+        if (lbl) lbl.textContent = (info && info.message) || 'Processing file...';
+        if (pct) pct.textContent = p + '%';
+        if (fill) fill.style.width = p + '%';
+      }
+
+      document.getElementById('btn-tutor-upload-cancel').addEventListener('click', () => {
+        if (activeTutorUploadAbort) {
+          activeTutorUploadAbort.abort();
+          showToast('File processing cancelled');
+        }
       });
+
+      async function handleTutorStudyFiles(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+        if (!window.StudyArenaTutorFiles) { showToast('File extractor module not loaded'); return; }
+
+        if (activeTutorUploadAbort) activeTutorUploadAbort.abort();
+        activeTutorUploadAbort = new AbortController();
+        const sig = activeTutorUploadAbort.signal;
+        const route = getRoutingInfo(true);
+        const visionOcrFn = (route.source === 'live-byok' && route.supportsVision && route.rawKey)
+          ? async (dataUrl, pageNum, s) => callLiveAI(route, 'Extract all readable study text, headings, and equations verbatim from this image.', [{ role: 'user', content: 'Page ' + pageNum, images: [{ mimeType: 'image/jpeg', dataUrl }] }], s)
+          : null;
+
+        let added = 0;
+        try {
+          for (let i = 0; i < files.length; i++) {
+            const f = files[i];
+            setTutorUploadProgress(true, { percent: Math.round((i / files.length) * 100), message: `Processing ${f.name} (${i + 1}/${files.length})...` });
+            const res = await window.StudyArenaTutorFiles.extractStudyFile(f, {
+              subject: state.selectedSubject || 'General',
+              signal: sig,
+              visionOcrFn,
+              onProgress: (info) => setTutorUploadProgress(true, { percent: info.percent, message: `${f.name}: ${info.message}` }),
+            });
+
+            const convo = state.conversations.find((c) => c.id === state.activeConvoId);
+            const alreadyPending = state.pendingFiles.some((x) => x.docId === res.docId);
+            const alreadyAttached = convo && Array.isArray(convo.attachedDocs) && convo.attachedDocs.some((x) => x.docId === res.docId);
+            if (alreadyPending || alreadyAttached) {
+              showToast(`"${res.name}" is already attached`);
+              continue;
+            }
+
+            if (res.sourceType === 'image' && res.imageDataUrl) {
+              state.pendingImages.push({ name: res.name, mimeType: res.mimeType || 'image/jpeg', dataUrl: res.imageDataUrl });
+            }
+            state.pendingFiles.push({
+              docId: res.docId,
+              name: res.name,
+              kind: res.kind,
+              unitLabel: res.unitLabel,
+              unitCount: res.unitCount,
+              contentHash: res.contentHash,
+            });
+            if (!state.documents.some((d) => d.id === res.docId)) {
+              state.documents.unshift({
+                id: res.docId,
+                title: res.name,
+                subject: state.selectedSubject || 'General',
+                chapter: '',
+                pageCount: res.unitCount,
+                chunkCount: res.chunkCount,
+                totalPages: res.unitCount,
+                truncated: res.truncated,
+                limitNotice: res.limitNotice,
+                status: 'ready',
+                storageMode: res.storageMode,
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+              });
+            }
+            added++;
+          }
+          if (added > 0) {
+            saveLocalState();
+            showToast(`Attached ${added} study file(s) — ask anything about them`);
+            renderTutor();
+            renderDocuments();
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            showToast('Upload cancelled');
+          } else {
+            showToast(err && err.message ? err.message : 'Could not process file');
+          }
+        } finally {
+          activeTutorUploadAbort = null;
+          setTutorUploadProgress(false);
+        }
+      }
+
+      document.getElementById('tutor-file-input').addEventListener('change', async (e) => {
+        const files = e.target.files;
+        await handleTutorStudyFiles(files);
+        e.target.value = '';
+      });
+
+      const tutorDropZone = document.getElementById('tutor-composer-dock');
+      if (tutorDropZone) {
+        tutorDropZone.addEventListener('dragover', (e) => { e.preventDefault(); tutorDropZone.classList.add('ring-2', 'ring-accent'); });
+        tutorDropZone.addEventListener('dragleave', () => { tutorDropZone.classList.remove('ring-2', 'ring-accent'); });
+        tutorDropZone.addEventListener('drop', async (e) => {
+          e.preventDefault();
+          tutorDropZone.classList.remove('ring-2', 'ring-accent');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+            await handleTutorStudyFiles(e.dataTransfer.files);
+          }
+        });
+      }
 
       // Phase 2 Solver listeners
       document.querySelectorAll('[data-solver-preset]').forEach((b) => {
