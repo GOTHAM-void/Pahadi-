@@ -6413,20 +6413,6 @@ ${top.content}
         if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') state.theme = savedTheme;
       } catch (e) {}
       syncResponsiveSidebar();
-      try {
-        const savedRaw = localStorage.getItem('ast_static_v1');
-        if (savedRaw) {
-          const parsed = JSON.parse(savedRaw);
-          migrateLocalState(parsed);
-        } else {
-          migrateLocalState({});
-        }
-        if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
-      } catch (e) {
-        migrateLocalState({});
-      }
-      setView('dashboard');
-
       // --- MILESTONE 3: STUDYARENA VISUAL LAB CONTROLLER ---
       let activeVisualSession = null;
       let activeVisualConcept = null;
@@ -6666,6 +6652,21 @@ ${top.content}
         renderStudyHub();
         showToast('Saved visual summary to Study Hub (Notes)');
       });
+
+
+      try {
+        const savedRaw = localStorage.getItem('ast_static_v1');
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          migrateLocalState(parsed);
+        } else {
+          migrateLocalState({});
+        }
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+      } catch (e) {
+        migrateLocalState({});
+      }
+      setView('dashboard');
 
     })();
   </script>
