@@ -3,11 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#3E4C6B" />
+  <meta name="theme-color" content="#F7F3EB" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyArena" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <title>AI Study Tutor — Phase 2 Interactive Preview</title>
+  <title>StudyArena — AI Study Tutor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@500;600&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -92,6 +98,21 @@
       --nav-clearance: calc(env(safe-area-inset-bottom, 0px) + 34px);
       --main-pb: calc(env(safe-area-inset-bottom, 0px) + 136px);
     }
+    /* Cross-Platform Responsive Design Engine (7 viewport categories: 320px -> 1600px+) */
+    @media (max-width: 374px) {
+      :root {
+        --page-px: 14px;
+        --section-gap: 18px;
+        --card-pad: 14px;
+        --card-gap: 10px;
+      }
+    }
+    @media (min-width: 375px) and (max-width: 480px) {
+      :root { --page-px: 18px; --section-gap: 22px; }
+    }
+    @media (min-width: 481px) and (max-width: 767px) {
+      :root { --page-px: 22px; --section-gap: 24px; }
+    }
     @media (min-width: 768px) {
       :root {
         --page-px: 28px;
@@ -101,6 +122,23 @@
         --nav-clearance: 20px;
         --main-pb: 112px;
       }
+    }
+    @media (min-width: 1024px) {
+      :root { --page-px: 32px; --section-gap: 28px; }
+    }
+    @media (min-width: 1280px) {
+      :root { --page-px: 36px; --section-gap: 32px; }
+    }
+    @media (min-width: 1600px) {
+      :root { --page-px: 44px; --section-gap: 32px; }
+    }
+    /* Universal overflow guards across tables, KaTeX, code blocks, media & modals */
+    .sa-main { container-type: inline-size; }
+    .sa-main table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .sa-main pre, .sa-main .katex-display { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .sa-main img, .sa-main svg, .sa-main canvas { max-width: 100%; }
+    @container (min-width: 960px) {
+      .sa-wide-workspace { max-width: 1200px; }
     }
     .fluid-h1 { font-size: clamp(1.75rem, 2.2vw + 0.85rem, 2.125rem); line-height: 1.18; }
     .sa-main { padding-left: var(--page-px); padding-right: var(--page-px); padding-top: 20px; padding-bottom: var(--main-pb); }
@@ -499,8 +537,22 @@
 
     <!-- Main Viewport -->
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-[0.18] dark:opacity-[0.06]" style="background-image: url('./assets/background.webp')"></div>
-    <main class="sa-main relative z-10 mx-auto w-full min-w-0 max-w-5xl flex-1">
-      <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-inner border border-border bg-surface px-4 py-2.5 text-xs font-medium text-ink shadow-sm"></div>
+    <main class="sa-main relative z-10 mx-auto w-full min-w-0 max-w-6xl xl:max-w-[1280px] flex-1">
+        <!-- PWA Service Worker Update Banner (Non-Intrusive) -->
+  <div id="pwa-update-banner" role="status" aria-live="polite" class="hidden fixed top-3 left-1/2 z-[70] -translate-x-1/2 w-[calc(100%-24px)] max-w-md rounded-outer border border-accent bg-surface px-4 py-3 shadow-lg">
+    <div class="flex items-center justify-between gap-3 text-xs">
+      <div class="min-w-0">
+        <p class="font-medium text-ink">Update ready</p>
+        <p class="text-[11px] text-muted">A newer version of StudyArena is ready. Your saved data stays intact.</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-1.5">
+        <button id="btn-pwa-update-later" type="button" class="rounded-inner border border-border px-2.5 py-1.5 text-[11px] text-muted hover:text-ink">Later</button>
+        <button id="btn-pwa-update-now" type="button" class="rounded-inner bg-accent px-3 py-1.5 text-[11px] font-medium text-white hover:bg-accent-hover">Refresh</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-inner border border-border bg-surface px-4 py-2.5 text-xs font-medium text-ink shadow-sm"></div>
 
       <!-- VIEW: DASHBOARD -->
       <section id="view-dashboard" class="max-w-4xl space-y-5">
@@ -1952,7 +2004,30 @@
             </div>
           </div>
         </div>
-      </section>
+      
+        <!-- Cross-Platform PWA Install & Offline Guide -->
+        <div id="me-install-card" class="rounded-outer border border-border bg-surface p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-base font-medium text-ink">Install StudyArena App</h2>
+              <p id="pwa-install-status" class="text-xs text-muted">Install on Android, iOS/iPadOS, Windows, macOS, or Linux for standalone offline study.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-pwa-install" type="button" class="hidden min-h-[38px] rounded-inner bg-accent px-3.5 py-1.5 text-xs font-medium text-white hover:bg-accent-hover">Install app</button>
+              <button id="btn-pwa-dismiss" type="button" class="hidden min-h-[36px] rounded-inner border border-border bg-recessed px-2.5 py-1 text-[11px] text-muted hover:text-ink">Dismiss</button>
+            </div>
+          </div>
+          <details id="pwa-manual-guide" class="rounded-inner border border-border bg-recessed p-3 text-xs text-muted space-y-1.5">
+            <summary class="cursor-pointer font-medium text-ink">Manual installation &amp; offline guide</summary>
+            <ul class="list-disc pl-4 space-y-1 pt-1.5">
+              <li><strong class="text-ink">iOS / iPadOS Safari:</strong> Tap the Share button, then choose <em>Add to Home Screen</em>.</li>
+              <li><strong class="text-ink">Android Chrome / Edge:</strong> Tap <em>Install app</em> above or open browser menu → <em>Add to Home screen</em>.</li>
+              <li><strong class="text-ink">Windows / macOS / Linux (Chrome, Edge, Brave):</strong> Click the install icon in the address bar.</li>
+            </ul>
+            <p class="pt-1.5 text-[11px]"><strong class="text-ink">Works offline:</strong> Saved Notes, Flashcards (FSRS), Exams, Timetable, IndexedDB Documents, Offline Heuristic Concept Discovery, and 2D SVG Visual Lab. <strong class="text-ink">Requires internet:</strong> Live BYOK AI answers, Vision OCR, and first-time PDF.js / Three.js CDN loads.</p>
+          </details>
+        </div>
+</section>
 
       <!-- CLEAR OFFLINE COPIES CONFIRMATION MODAL -->
       <div id="clear-offline-modal" role="dialog" aria-modal="true" aria-labelledby="clear-offline-title" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
@@ -6654,6 +6729,131 @@ ${top.content}
       });
 
 
+
+      // --- CROSS-PLATFORM PWA INSTALL, SW UPDATE & SHORTCUT CONTROLLER ---
+      let deferredInstallPrompt = null;
+      let waitingSwWorker = null;
+
+      function isStandalonePwa() {
+        try {
+          return Boolean(
+            (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+            window.navigator.standalone === true
+          );
+        } catch (e) { return false; }
+      }
+
+      function syncPwaInstallUI() {
+        const statusEl = document.getElementById('pwa-install-status');
+        const installBtn = document.getElementById('btn-pwa-install');
+        const dismissBtn = document.getElementById('btn-pwa-dismiss');
+        if (!statusEl || !installBtn) return;
+
+        if (isStandalonePwa()) {
+          statusEl.textContent = 'Installed as standalone app — offline app shell active.';
+          installBtn.classList.add('hidden');
+          if (dismissBtn) dismissBtn.classList.add('hidden');
+          return;
+        }
+        const dismissed = Boolean(state.preferences && state.preferences.installDismissedAt);
+        if (deferredInstallPrompt && !dismissed) {
+          statusEl.textContent = 'Ready to install natively on this device.';
+          installBtn.classList.remove('hidden');
+          if (dismissBtn) dismissBtn.classList.remove('hidden');
+        } else {
+          const isIOS = /iPad|iPhone|iPod/i.test((navigator && navigator.userAgent) || '');
+          statusEl.textContent = isIOS
+            ? 'On iOS/iPadOS Safari, tap Share → Add to Home Screen to install.'
+            : 'Use your browser menu or the manual guide below to install StudyArena.';
+          installBtn.classList.add('hidden');
+          if (dismissBtn) dismissBtn.classList.add('hidden');
+        }
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        syncPwaInstallUI();
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        syncPwaInstallUI();
+        showToast('StudyArena installed successfully');
+      });
+
+      document.getElementById('btn-pwa-install').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) {
+          const guide = document.getElementById('pwa-manual-guide');
+          if (guide) guide.open = true;
+          return;
+        }
+        try {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+        } catch (e) {}
+        deferredInstallPrompt = null;
+        syncPwaInstallUI();
+      });
+
+      document.getElementById('btn-pwa-dismiss').addEventListener('click', () => {
+        state.preferences.installDismissedAt = new Date().toISOString();
+        saveLocalState();
+        syncPwaInstallUI();
+        showToast('Install prompt dismissed — available anytime in Me');
+      });
+
+      function showSwUpdateBanner(worker) {
+        waitingSwWorker = worker;
+        const bar = document.getElementById('pwa-update-banner');
+        if (bar) bar.classList.remove('hidden');
+      }
+
+      document.getElementById('btn-pwa-update-later').addEventListener('click', () => {
+        const bar = document.getElementById('pwa-update-banner');
+        if (bar) bar.classList.add('hidden');
+      });
+
+      document.getElementById('btn-pwa-update-now').addEventListener('click', () => {
+        if (waitingSwWorker) {
+          waitingSwWorker.postMessage({ type: 'SKIP_WAITING' });
+        } else if (typeof location !== 'undefined' && location.reload) {
+          location.reload();
+        }
+      });
+
+      function registerStudyArenaSW() {
+        if (!('serviceWorker' in navigator)) return;
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).then((reg) => {
+          if (reg && reg.waiting) showSwUpdateBanner(reg.waiting);
+          if (reg && typeof reg.addEventListener === 'function') {
+            reg.addEventListener('updatefound', () => {
+              const nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  showSwUpdateBanner(nw);
+                }
+              });
+            });
+          }
+        }).catch(() => {});
+        if (typeof navigator.serviceWorker.addEventListener === 'function') {
+          let refreshing = false;
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!refreshing) {
+              refreshing = true;
+              if (typeof location !== 'undefined' && location.reload) location.reload();
+            }
+          });
+        }
+      }
+
+      function resolveInitialViewFromHash() {
+        const rawHash = ((typeof location !== 'undefined' && location.hash) || '').replace(/^#/, '').toLowerCase();
+        const allowed = new Set(['dashboard', 'tutor', 'exams', 'timetable', 'study', 'documents', 'notes', 'flashcards', 'analytics', 'leaderboard', 'me', 'settings']);
+        return allowed.has(rawHash) ? rawHash : 'dashboard';
+      }
+
       try {
         const savedRaw = localStorage.getItem('ast_static_v1');
         if (savedRaw) {
@@ -6662,11 +6862,12 @@ ${top.content}
         } else {
           migrateLocalState({});
         }
-        if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+        registerStudyArenaSW();
       } catch (e) {
         migrateLocalState({});
       }
-      setView('dashboard');
+      syncPwaInstallUI();
+      setView(resolveInitialViewFromHash());
 
     })();
   </script>
